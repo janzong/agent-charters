@@ -18,7 +18,7 @@
 pipx install agent-charters
 #   没有 pipx 就用 venv：
 #   python -m venv .venv && .venv/bin/pip install agent-charters
-#   国内网络拉依赖（pandas + pyarrow 约 62 MB）慢或断流时，加镜像：
+#   国内网络访问 PyPI 慢时，可加镜像（0.4.0 起运行时零依赖）：
 #   pip install agent-charters -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 agent-charters compare path/to/AGENTS.md
