@@ -11,6 +11,11 @@
 
 ## 首选：两家 `CLAUDE.md` 是指针的仓库
 
+> ⚠️ **2026-12-18 更正（Nacos #16155 回帖）**：单行 `@AGENTS.md` 是 Claude Code
+> 文档化的导入方式；仓库内 `@path` 在会话启动时展开，导入层级最多四层，审批框只针对
+> 工作目录外的导入。因此“仓库内单行导入可能没生效”这个前提**不成立**，下面的
+> Nacos / doocs/md 文案不再按原样发送。Nacos 帖已由作者在回帖中承认这一点。
+
 2026-12-12 用 GitHub API 实查：
 
 | 仓库 | AGENTS.md | CLAUDE.md | 估算覆盖 | Discussions | 依据 |
@@ -18,12 +23,13 @@
 | `alibaba/nacos` | 24,727 B | 11 B，正文 `@AGENTS.md` | 7/9，缺 `environment`、`gotchas` | 有，Q&A 类，最近仍有回复 | `work/outreach/snippets-2026-12-12.md` |
 | `doocs/md` | 11,110 B | 11 B，正文 `@AGENTS.md` | 6/9，缺 `boundaries`、`gotchas`、`agent_meta` | 有，部分讨论更新到 2026-07 | 同上 |
 
-两家共同的问题不是“章程写得不好”，而是：**Claude Code 默认优先读 `CLAUDE.md`**。
+~~两家共同的问题不是“章程写得不好”，而是：**Claude Code 默认优先读 `CLAUDE.md`**。
 `CLAUDE.md` 只写一行 `@AGENTS.md`，Claude Code 是否真的展开这种导入，取决于版本与配置；
-不同工具的行为不一致。如果目标是让所有 agent 都读到完整章程，最稳的是把正文放进
-`AGENTS.md`，`CLAUDE.md` 改为符号链接或保留导入，并在仓库里说明优先级。
+不同工具的行为不一致。~~ **这段前提已被 Nacos #16155 的回帖推翻**：仓库内的 `@AGENTS.md`
+是官方支持的导入写法；不同工具（非 Claude Code）的行为仍需分别核验，但不能把
+“Claude Code 可能读不到”当作外联依据。
 
-这不是要求改名，也不是说现有写法一定坏。邮件里只问两个问题：
+这不是要求改名，也不是说现有写法一定坏。原计划的两个问题**已作废**，不要原样发送：
 
 1. 你们是否知道 Claude Code 会先读 `CLAUDE.md`？
 2. 如果 `CLAUDE.md` 没有被展开，`AGENTS.md` 里的规则就完全不生效，这个风险是否已评估？
@@ -45,7 +51,7 @@
   虽然开源，但讨论页主要是公告，维护者公开邮箱缺失或属于团队入口。
 - 任何 `support@` / 公司总邮箱：只用于“联系”，不适合承载一次具体诊断。
 
-## 邮件正文 A：`alibaba/nacos`（可直接粘贴）
+## 邮件正文 A：`alibaba/nacos`（❌ 已发出，且前提已被回帖更正；勿重发）
 
 ```text
 主题：AGENTS.md 24,727 B，但 CLAUDE.md 只有一行 @AGENTS.md
@@ -71,7 +77,7 @@ pipx install agent-charters && agent-charters compare AGENTS.md
 Janz / github.com/janzong/agent-charters
 ```
 
-## 邮件正文 B：`doocs/md`（可直接粘贴）
+## 邮件正文 B：`doocs/md`（❌ 前提已作废；勿按原文发送）
 
 ```text
 主题：md 的 CLAUDE.md 只有 @AGENTS.md 一行，Claude Code 是否一定读到 AGENTS.md？

@@ -2,7 +2,7 @@
 
 > **给任何接手的智能体：先读这份，再动手。**
 > 本文件的存在目的只有一个：**让判断力可以继承，而不只是让产物可以继承。**
-> 最后更新：2026-12-12（数据集 **v0.5** / 规则集 **`ruleset_v0.1.9`**；**§0.1 等待期**已写下——起手先看它；**纵向面板 T1 已入账**，见 §2 与 §6.6、报告 `work/longitudinal-T1-report.md`与 **D42**；
+> 最后更新：2026-12-18（数据集 **v0.5** / 规则集 **`ruleset_v0.1.9`**；外联已触达 3 个对象，**判据 6 仍为 0**；**§0.1 等待期**已写下——起手先看它；**纵向面板 T1 已入账**，见 §2 与 §6.6、报告 `work/longitudinal-T1-report.md`与 **D42**；
 > 09-21 补记：**Claude Code v2.1.277 起默认回退读取 `AGENTS.md`**（内置 mod）——已记为面板**外部事件**
 > （§0.1 触发表 + §6.6 外部事件记录），**不重跑测量**；2026-09-18 的生态率天然成为事件前基线。
 > **分母研究已完成**，本项目首次有了生态率——活跃仓 6.2% / 存量 1.0%，见 `LIMITATIONS.md` **§26**；
@@ -205,7 +205,7 @@ ModelScope 同步（需账号）、Show HN（文案在 `SHARE.md`）。
 | 未闭环判据 | **至少 1 个非作者的外部使用者** |
 | 纵向面板 T1 | ✅ **2026-12-10 已跑并已入账**（`data/processed/baseline-2026-12-10.tsv` + `data/processed/panel-2026-12-10.json` + `work/longitudinal-T1-report.md`）：558 行；`ok 544 / archived 7 / missing 4 / dead 3 / unknown 0`；在场 **551/558 = 98.7%**；T0→T1 内容已改 **347/558 = 62.2%**；T0.5→T1 **343/558 = 61.5%**；语义稳态（有 push 但 sha 未变）**146/208 = 70.2%**；模板簇 **2 簇 / 25 仓**（9 B ×23、0 B ×2）。单期不支持生态趋势判断 |
 | 仪表轨结论 | ✅ **2026-12-12 复查**：1789 个任务 / 643 条适用规则 / 合规率 **637/643 = 99.1%**（95% CI 98.0–99.6，偏乐观）；任务级违规 5/1789；触发预登记 **≥95% 天花板档 ⇒ 不做**正式三臂实验。非随机、非因果证据 |
-| Outreach 候选 | **2026-12-12 生成，待人发送**：`work/outreach/candidates-2026-12-12.csv`（38 仓，中文/混排、`status=ok`、实质、非指针、100+ star）+ `snippets-2026-12-12.md`（逐仓中英文案）。只写派生统计，不含原文。**未发送**；候选不构成判据 6 证据 |
+| Outreach 候选与触达 | **2026-12-12 生成 38 仓候选**（`work/outreach/candidates-2026-12-12.csv` + `snippets-2026-12-12.md`）。截至 **2026-12-18**：实际触达 **3 个对象**——2 封邮件（`ConardLi/easy-dataset`、`walkinglabs/hands-on-modern-rl`，均无回执记录）、1 条公开讨论（[`alibaba/nacos#16155`](https://github.com/alibaba/nacos/discussions/16155)，`aijacob` 12-14 回帖指出单行 `@AGENTS.md` 是 Claude Code 官方导入方式，作者 12-18 已回复）。**判据 6 仍为 0**：无人贴出自己运行 `compare` 的结果。详见 `work/outreach/sent-2026-12-13.md` |
 | 外部信号 | GitHub **1 star＝作者自己**（`gh api .../stargazers` 实查 2026-09-14）、0 fork、0 watcher；掘金 **阅读 3 / 粉丝 0**；OSC 阅读 1；**dev.to**（09-14 12:23Z 上线）当晚 阅读 **1** / 反应 0 / **评论 1**。**判据 6「非作者的外部使用者」仍未闭环** |
 | dev.to 首条外部反馈 | ✅ **09-14 12:41Z（发布后 18 分钟）**：`jo-do`（自称在跑一个「主要给 agent 用的 public board」）评论确认 85.7% / 13.6% 与其经验吻合，原话 *"The gotchas are the file"*，并称赞 rule-based 是 *"auditable beats clever"*。⚠️ **这是「外部读者」，不是「外部使用者」** —— 判据 6 要的是有人真跑 `compare`，不要把这条记成闭环。回复文案 `work/share-paste/devto-reply-01.md`（**已由人贴**，2026-09-14 12:49Z 确认上线，1319 字符、线程正确）|
 | dev.to 合集 | ✅ **09-14 建**：`AGENTS.md in the wild`（`collection_id 44219`）→ <https://dev.to/janzong/series/44219>，已含本文。实现＝`PUT /api/articles/<id>` 带 `series` 字段，首次自动建合集；**更新时必须继续带**，否则被摘（已写进 `publish_devto.py` 注释与 `SHARE.md` §5.5）|
